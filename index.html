@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Report</title>
+    <style>
+        body {
+         font-family: Arial, sans-serif;
+          margin: 20px; 
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          margin-top: 100px;
+         }
+        input, button {
+         padding: 8px; font-size: 16px;
+         margin-bottom: 20px;
+          }
+          button{
+            background-color: green;
+            border-radius: 5px;
+            color: white;
+            padding: 10px;
+            width: 200px;
+            cursor: pointer;
+          }
+        #output { 
+        margin-top: 20px; font-size: 18px; 
+    }
+    </style>
+</head>
+<body>
+    <h1 style="margin-bottom: 100px;">Weather Report</h1>
+    <div>
+        <input type="text" id="pincode" placeholder="Enter PIN Code">
+        <button onclick="getWeather()">Get Weather</button>
+    </div>
+
+    <div id="output">
+        <h2 id="city"></h2>
+        <h2 id="temp"></h2>
+    </div>
+
+    <script>
+        async function getWeather() {
+            let pin = document.getElementById("pincode").value.trim();
+            if (!pin) {
+                alert("Please enter a valid PIN code");
+                return;
+            }
+
+            document.getElementById("city").innerText = "Fetching city...";
+            document.getElementById("temp").innerText = "";
+
+            try {
+                const response1 = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+                const data1 = await response1.json();
+
+                if (!data1 || data1[0].Status !== "Success" || !data1[0].PostOffice) {
+                    document.getElementById("city").innerText = "City not found!";
+                    return;
+                }
+
+                const city = data1[0].PostOffice[0].District;
+                document.getElementById("city").innerText = "City: " + city;
+
+                const geoResp = await fetch(`https://geocode.maps.co/search?q=${encodeURIComponent(city)},India`);
+                const geoData = await geoResp.json();
+
+                if (!geoData || geoData.length === 0) {
+                    document.getElementById("temp").innerText = "Coordinates not found!";
+                    return;
+                }
+
+                const lat = geoData[0].lat;
+                const lon = geoData[0].lon;
+
+                const weatherResp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                const weatherData = await weatherResp.json();
+
+                if (weatherData && weatherData.current_weather) {
+                    const temp = weatherData.current_weather.temperature;
+                    document.getElementById("temp").innerText = "Temperature: " + temp + " °C";
+                } else {
+                    document.getElementById("temp").innerText = "Weather data not found!";
+                }
+
+            } catch (err) {
+                console.error(err);
+                document.getElementById("city").innerText = "Error fetching data!";
+                document.getElementById("temp").innerText = "";
+            }
+        }
+        document.getElementById("pincode").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                getWeather();
+            }
+        });
+    </script>
+</body>
+</html>
