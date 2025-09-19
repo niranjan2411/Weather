@@ -5,7 +5,7 @@ This project is a simple **AJAX-based web application** that allows users to ent
 ---
 ## 🔗 Live Demo  
 You can try the project here:  
-👉 [**Weather Report Live Demo**]()  
+👉 [**Weather Report Live Demo**](https://niranjan2411.github.io/Weather/)  
 
 ## 📌 Features  
 - ✅ **Enter PIN Code** → Fetches city name dynamically  
@@ -43,7 +43,7 @@ You can try the project here:
 4. **Press Enter** or click the **Get Weather** button  
 5. View **City Name** and **Current Temperature** displayed on screen
 
-   #YOU CAN ALSO VISIT THIS LINK TO VIEW THE WEBSITE - 
+   #YOU CAN ALSO VISIT THIS LINK TO VIEW THE WEBSITE - [LIVE DEMO](https://niranjan2411.github.io/Weather/)
 
 ---
 
