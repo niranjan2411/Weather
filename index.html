@@ -50,7 +50,7 @@
             }
 
             document.getElementById("city").innerText = "Fetching city...";
-            document.getElementById("temp").innerText = "";
+            document.getElementById("temp").innerText = "Fetching Temp....";
 
             try {
                 const response1 = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
@@ -62,7 +62,9 @@
                 }
 
                 const city = data1[0].PostOffice[0].District;
-                document.getElementById("city").innerText = "City: " + city;
+                const place = data1[0].PostOffice[0].Name;
+                const state = data1[0].PostOffice[0].State;
+                document.getElementById("city").innerText = "City: " + place+", " +city+", " +state;
 
                 const geoResp = await fetch(`https://geocode.maps.co/search?q=${encodeURIComponent(city)},India`);
                 const geoData = await geoResp.json();
