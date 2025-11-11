@@ -3,9 +3,6 @@
 This project is a simple **AJAX-based web application** that allows users to enter an **Indian PIN code**, fetches the **city name** using the India Post API, converts the city into **latitude/longitude** using a free geocoding API, and finally retrieves **real-time temperature** using the Open-Meteo Weather API — all without requiring any API keys.  
 
 ---
-## 🔗 Live Demo  
-You can try the project here:  
-👉 [**Weather Report Live Demo**](https://niranjan2411.github.io/Weather/)  
 
 ## 📌 Features  
 - ✅ **Enter PIN Code** → Fetches city name dynamically  
